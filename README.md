@@ -75,7 +75,24 @@ npm run assets     # needs uv, ffmpeg and the source/ folder
 
 ## Publishing
 
-Every push to `main` is checked, built and published by
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+```bash
+npm run deploy
+```
+
+This checks and builds the site, then adds the result to the `gh-pages` branch, which GitHub
+Pages serves. The live site updates a minute or two later.
+
+### Publish on every push
+
+[`docs/deploy.yml`](docs/deploy.yml) is a ready GitHub Actions workflow that does the same after
+every push to `main`. GitHub only accepts workflow files from a login with the `workflow`
+permission. To switch it on:
+
+```bash
+gh auth refresh -h github.com -s workflow
+mkdir -p .github/workflows && git mv docs/deploy.yml .github/workflows/deploy.yml
+git commit -m "ci: build and deploy to GitHub Pages" && git push
+gh api -X PUT repos/pranavgupta71/cng-suraksha-website/pages -f build_type=workflow
+```
 
 Choices and open questions are in [`DECISIONS.md`](DECISIONS.md).

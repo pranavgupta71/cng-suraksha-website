@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
-import { StaticRouter } from 'react-router-dom/server'
+import { StaticRouter } from 'react-router-dom'
 import { App } from './App'
 import { canonical, type RouteKey, routeMeta, structuredData } from './content/seo'
 import { BASE_PATH, SITE_URL } from './content/site'
@@ -54,11 +54,7 @@ export async function render(path: string): Promise<string> {
   }
   return renderToString(
     <StrictMode>
-      <StaticRouter
-        basename={`${BASE_PATH}/`}
-        location={`${BASE_PATH}${path}`}
-        future={{ v7_relativeSplatPath: true }}
-      >
+      <StaticRouter basename={`${BASE_PATH}/`} location={`${BASE_PATH}${path}`}>
         <App />
       </StaticRouter>
     </StrictMode>,

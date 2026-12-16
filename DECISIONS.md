@@ -14,6 +14,9 @@
    differently. The Privacy page follows the fuller one, the policy. Please bring the two in
    line and review the page.
 6. **Contact address.** The site uses `info@assetplusconsulting.com`.
+7. **Automatic publishing.** The site is published from the `gh-pages` branch with
+   `npm run deploy`. A workflow that publishes on every push is ready in `docs/deploy.yml`. It
+   needs a GitHub login with the `workflow` permission. The README has the steps.
 
 ## Facts
 

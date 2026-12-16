@@ -19,10 +19,7 @@ async function start() {
   await pageFor(location.pathname.slice(BASE_PATH.length) || '/').preload()
   const app = (
     <StrictMode>
-      <BrowserRouter
-        basename={`${BASE_PATH}/`}
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >
+      <BrowserRouter basename={`${BASE_PATH}/`}>
         <App />
       </BrowserRouter>
     </StrictMode>
