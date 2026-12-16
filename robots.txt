@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pranavgupta71.github.io/cng-suraksha-website/sitemap.xml
