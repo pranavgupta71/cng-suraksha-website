@@ -1,0 +1,11 @@
+dist
+.ssr
+node_modules
+source
+.work
+.claude
+qa
+public
+package-lock.json
+src/content/assets.json
+HANDOFF.md

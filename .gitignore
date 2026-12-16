@@ -1,0 +1,15 @@
+node_modules
+dist
+.env*
+source/
+.work/
+.venv
+.DS_Store
+*.tsbuildinfo
+qa/lighthouse/raw
+qa/lighthouse/*.json
+.claude/
+HANDOFF.md
+.ssr
+__pycache__
+qa/screenshots/reduced

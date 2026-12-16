@@ -1,0 +1,463 @@
+@import 'tailwindcss' source('../');
+@import './tokens.css';
+@import './scenes.css';
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2')
+    format('woff2-variations');
+}
+/* Arial, resized to Inter's proportions, so text doesn't jump when Inter arrives. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari Subset';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../fonts/noto-sans-devanagari-subset.woff2') format('woff2-variations');
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-forest: var(--brand-forest);
+  --color-green: var(--brand-green);
+  --color-leaf: var(--brand-leaf);
+  /* These follow the tone of the section they are in. */
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-record);
+
+  --text-*: initial;
+  --text-display-xl: clamp(48px, 8vw, 112px);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl--font-weight: 700;
+  --text-display-l: clamp(40px, 5.6vw, 80px);
+  --text-display-l--line-height: 1.05;
+  --text-display-l--letter-spacing: -0.035em;
+  --text-display-l--font-weight: 700;
+  --text-headline: clamp(28px, 3.4vw, 48px);
+  --text-headline--line-height: 1.1;
+  --text-headline--letter-spacing: -0.025em;
+  --text-headline--font-weight: 600;
+  --text-title: clamp(21px, 2vw, 28px);
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 600;
+  --text-body-l: clamp(19px, 1.5vw, 21px);
+  --text-body-l--line-height: 1.45;
+  --text-body-l--letter-spacing: -0.01em;
+  --text-body: 17px;
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: -0.005em;
+  --text-caption: 14px;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0;
+  --text-caption--font-weight: 500;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 560px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  --radius-card: 28px;
+  --radius-pill: 980px;
+}
+
+@utility eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+@utility data {
+  font-family: var(--font-record);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+@utility wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+@utility reading {
+  width: 100%;
+  max-width: calc(980px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 24px);
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    font-optical-sizing: auto;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    color: var(--ink);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  [lang='hi'] {
+    font-family: var(--font-hindi);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent, var(--brand-green));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  main:focus,
+  h1:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Section tones. Children read --fg, --fg-2, --line and --accent. */
+  .tone-paper,
+  .tone-paper2 {
+    --bg: var(--paper);
+    --fg: var(--ink);
+    --fg-2: var(--ink-2);
+    --line: var(--hairline);
+    --accent: var(--brand-green);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .tone-paper2 {
+    --bg: var(--paper-2);
+  }
+  .tone-night,
+  .tone-forest {
+    --bg: var(--night);
+    --fg: var(--on-dark);
+    --fg-2: var(--on-dark-2);
+    --line: var(--hairline-dark);
+    --accent: var(--brand-leaf);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .tone-forest {
+    --bg: var(--brand-forest);
+    --fg-2: #bfd3c6;
+  }
+
+  /* Buttons and links */
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    background: var(--brand-green);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: transform var(--dur-1) var(--ease-out-apple);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .tone-night .btn,
+  .tone-forest .btn {
+    background: #fff;
+    color: var(--ink);
+  }
+  .more {
+    display: inline-block;
+    min-height: 24px;
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .more > span:first-child {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    background-size: 0 1px;
+  }
+  .more:hover > span:first-child {
+    background-size: 100% 1px;
+  }
+  .more > .chev {
+    display: inline-block;
+    margin-left: 5px;
+    transition: transform var(--dur-1) var(--ease-out-apple);
+  }
+  .more:hover > .chev {
+    transform: translateX(3px);
+  }
+  .inline-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .cite {
+    font-size: 0.62em;
+    font-weight: 500;
+    line-height: 0;
+    letter-spacing: 0;
+    vertical-align: super;
+  }
+  .cite a {
+    padding: 0 0.25em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .cite a:hover {
+    text-decoration: underline;
+  }
+
+  /* Google's file has clear space built in. Pull it back so the badge aligns. */
+  .play {
+    display: inline-block;
+    margin: -12px -13px;
+    border-radius: 18px;
+  }
+  .play img {
+    display: block;
+    width: 200px;
+    height: auto;
+  }
+
+  /* The wordmark is red on transparent, so it needs white behind it on dark. */
+  .logo-chip {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: #fff;
+  }
+
+  /* Status badges: a tinted pill, dark text, an icon in the true status colour. */
+  .badge {
+    --c: var(--status-ok);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px 5px 7px;
+    border-radius: var(--radius-pill);
+    background: var(--status-ok-tint);
+    color: var(--status-ok-ink);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .badge svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--c);
+  }
+  .badge-stop {
+    --c: var(--status-stop);
+    background: var(--status-stop-tint);
+    color: var(--status-stop-ink);
+  }
+  .badge-wait {
+    --c: var(--status-wait);
+    background: var(--status-wait-tint);
+    color: var(--status-wait-ink);
+  }
+
+  /* Number plate */
+  .plate {
+    display: inline-flex;
+    align-items: stretch;
+    overflow: hidden;
+    border: 1.5px solid #1d1d1f;
+    border-radius: 7px;
+    background: #fff;
+    color: #1d1d1f;
+    font-family: var(--font-record);
+    font-size: var(--plate-size, 17px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .plate i {
+    display: flex;
+    align-items: flex-end;
+    padding: 0.35em 0.4em;
+    border-right: 1.5px solid #1d1d1f;
+    font-family: var(--font-body);
+    font-size: 0.5em;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .plate b {
+    padding: 0.42em 0.6em;
+    font-weight: 500;
+  }
+
+  /* Phone: a plain, generic handset. Everything scales from --phone-w. */
+  .phone {
+    position: relative;
+    width: var(--phone-w, 300px);
+    flex: none;
+    padding: calc(var(--phone-w, 300px) * 0.026);
+    border-radius: calc(var(--phone-w, 300px) * 0.135);
+    background: #101012;
+    box-shadow:
+      inset 0 0 0 1.5px #48484c,
+      var(--shadow-phone);
+  }
+  .phone::after {
+    position: absolute;
+    top: 24%;
+    right: -2px;
+    width: 2px;
+    height: 9%;
+    border-radius: 0 2px 2px 0;
+    background: #48484c;
+    content: '';
+  }
+  .phone-screen {
+    overflow: hidden;
+    aspect-ratio: 9 / 20;
+    border-radius: calc(var(--phone-w, 300px) * 0.11);
+    background: #fff;
+  }
+  .phone-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* FAQ */
+  .faq summary {
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary svg {
+    flex: none;
+    color: var(--fg-2);
+    transition: transform var(--dur-1) var(--ease-out-apple);
+  }
+  .faq[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .faq[open] > div {
+    animation: fade-up var(--dur-2) var(--ease-out-apple) both;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reveals. Hidden "before" states apply only when JavaScript is running. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-3) var(--ease-out-apple),
+    transform var(--dur-3) var(--ease-out-apple);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+html.js [data-reveal='media'] {
+  transform: translateY(24px) scale(0.98);
+}
+html.js [data-reveal][data-in],
+html.js [data-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal],
+  html.js [data-reveal='media'] {
+    transform: none;
+    transition: opacity 200ms linear;
+    transition-delay: 0ms;
+  }
+  .faq[open] > div {
+    animation-duration: 200ms;
+    animation-name: fade-in;
+  }
+  .btn,
+  .more > .chev,
+  .faq summary svg {
+    transition: none;
+  }
+}

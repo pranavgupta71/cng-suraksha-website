@@ -1,0 +1,205 @@
+{
+  "app/login": {
+    "w": 1080,
+    "h": 2378,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "app/dashboard-queue": {
+    "w": 726,
+    "h": 1600,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "app/kpi-counts": {
+    "w": 596,
+    "h": 110,
+    "widths": [
+      596
+    ]
+  },
+  "app/queue-processing": {
+    "w": 726,
+    "h": 1600,
+    "widths": [
+      360,
+      720
+    ]
+  },
+  "app/anpr-capture": {
+    "w": 555,
+    "h": 1232,
+    "widths": [
+      360,
+      555
+    ]
+  },
+  "app/verify-plate": {
+    "w": 555,
+    "h": 1232,
+    "widths": [
+      360,
+      555
+    ]
+  },
+  "app/rc-details": {
+    "w": 569,
+    "h": 1228,
+    "widths": [
+      360,
+      569
+    ]
+  },
+  "app/peso-report": {
+    "w": 569,
+    "h": 1265,
+    "widths": [
+      360,
+      569
+    ]
+  },
+  "app/compliant-badge": {
+    "w": 554,
+    "h": 1230,
+    "widths": [
+      360,
+      554
+    ]
+  },
+  "app/sticker-button": {
+    "w": 555,
+    "h": 408,
+    "widths": [
+      555
+    ]
+  },
+  "app/non-compliant-badge": {
+    "w": 576,
+    "h": 1280,
+    "widths": [
+      360,
+      576
+    ]
+  },
+  "app/portal-filters": {
+    "w": 1884,
+    "h": 738,
+    "widths": [
+      942,
+      1884
+    ]
+  },
+  "app/portal-export": {
+    "w": 872,
+    "h": 130,
+    "widths": [
+      872
+    ]
+  },
+  "app/portal-table": {
+    "w": 1898,
+    "h": 850,
+    "widths": [
+      949,
+      1898
+    ]
+  },
+  "app/peso-certificate": {
+    "w": 1189,
+    "h": 733,
+    "widths": [
+      595,
+      1189
+    ]
+  },
+  "app/audit-trail": {
+    "w": 1603,
+    "h": 342,
+    "widths": [
+      801,
+      1602
+    ]
+  },
+  "brand/suraksha-plus": {
+    "w": 429,
+    "h": 97
+  },
+  "brand/emblem": {
+    "w": 193,
+    "h": 97
+  },
+  "brand/assetplus": {
+    "w": 678,
+    "h": 168
+  },
+  "hero-seq/desktop": {
+    "w": 736,
+    "h": 1312,
+    "count": 107
+  },
+  "hero-seq/mobile": {
+    "w": 368,
+    "h": 656,
+    "count": 107
+  },
+  "stills/attendant-cylinder": {
+    "w": 728,
+    "h": 1288,
+    "widths": [
+      368,
+      728
+    ]
+  },
+  "stills/plate-aim": {
+    "w": 728,
+    "h": 1288,
+    "widths": [
+      368,
+      728
+    ]
+  },
+  "stills/plate-verdict": {
+    "w": 728,
+    "h": 1288,
+    "widths": [
+      368,
+      728
+    ]
+  },
+  "stills/attendant-queue": {
+    "w": 728,
+    "h": 1288,
+    "widths": [
+      368,
+      728
+    ]
+  },
+  "stills/family-car": {
+    "w": 728,
+    "h": 1288,
+    "widths": [
+      368,
+      728
+    ]
+  },
+  "stills/field-scan": {
+    "w": 728,
+    "h": 1288,
+    "widths": [
+      368,
+      728
+    ]
+  },
+  "stills/field-phone": {
+    "w": 728,
+    "h": 1288,
+    "widths": [
+      368,
+      728
+    ]
+  }
+}
