@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { PageHero } from '../components/PageHero'
 import { External } from '../components/links'
-import { APP_PRIVACY_URL, COMPANY, CONTACT_EMAIL, PLAY_STORE_URL } from '../content/site'
+import { APP_PRIVACY_URL, COMPANY, CONTACT_EMAIL, PLAY_STORE_URL, HOST } from '../content/site'
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -27,8 +27,8 @@ export default function Privacy() {
             <Block title="This website">
               <p>
                 This site has no sign-up, no ads, no analytics and no cookies. The due-date tool
-                works inside your browser and saves nothing. The site is hosted on GitHub Pages, and
-                GitHub may keep basic server logs, such as IP addresses.
+                works inside your browser and saves nothing. The site is hosted on {HOST.name}, and{' '}
+                {HOST.company} may keep basic server logs, such as IP addresses.
               </p>
             </Block>
             <Block title="What the app collects">

@@ -45,8 +45,8 @@ All facts, links and home page text are in [`src/content/site.ts`](src/content/s
 Run `npm run build && npm run check:site` after editing. The check stops on words and details
 that must not appear on this site.
 
-To move the site to another address, change `GITHUB_USERNAME`, `REPO_NAME`, `BASE_PATH` and
-`SITE_URL` in `src/content/site.ts`.
+If the GitHub repository is renamed or moved, change `GITHUB_USERNAME` and `REPO_NAME` in
+`src/content/site.ts`.
 
 ## How it is built
 
@@ -73,7 +73,15 @@ The originals are not in this repository. You only need them to change a picture
 npm run assets     # needs uv, ffmpeg and the source/ folder
 ```
 
-## Publishing
+## Publish on Vercel
+
+1. On Vercel, choose **Add New → Project** and import this repository.
+2. Leave every setting as it is and press **Deploy**. [`vercel.json`](vercel.json) has the rest.
+
+Every push to `main` then updates the site. If you add your own domain, redeploy once so search
+engines and shared links use the new address.
+
+## Publish on GitHub Pages
 
 ```bash
 npm run deploy
@@ -82,7 +90,7 @@ npm run deploy
 This checks and builds the site, then adds the result to the `gh-pages` branch, which GitHub
 Pages serves. The live site updates a minute or two later.
 
-### Publish on every push
+### Publish to GitHub Pages on every push
 
 [`docs/deploy.yml`](docs/deploy.yml) is a ready GitHub Actions workflow that does the same after
 every push to `main`. GitHub only accepts workflow files from a login with the `workflow`

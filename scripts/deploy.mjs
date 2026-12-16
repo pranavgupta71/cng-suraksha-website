@@ -31,6 +31,8 @@ for (const name of readdirSync(work)) {
 }
 cpSync(dist, work, { recursive: true })
 writeFileSync(path.join(work, '.nojekyll'), '')
+// This branch is already built, so Vercel must not try to build it as a preview.
+writeFileSync(path.join(work, 'vercel.json'), '{ "git": { "deploymentEnabled": false } }\n')
 
 git(['add', '-A'], work)
 if (git(['status', '--porcelain'], work)) {

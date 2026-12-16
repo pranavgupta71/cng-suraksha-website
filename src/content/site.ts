@@ -7,8 +7,23 @@
 
 export const GITHUB_USERNAME = 'pranavgupta71'
 export const REPO_NAME = 'cng-suraksha-website'
-export const BASE_PATH = `/${REPO_NAME}`
-export const SITE_URL = `https://${GITHUB_USERNAME}.github.io${BASE_PATH}`
+const PAGES_URL = `https://${GITHUB_USERNAME}.github.io/${REPO_NAME}`
+
+/**
+ * The site can live in two places. GitHub Pages serves it from a folder, and Vercel from
+ * the top of its own address. Vercel sets these values while it builds, and vite.config.ts
+ * writes them into the pages. With a custom domain, the next build picks that up by itself.
+ */
+declare const process: { env: { VERCEL?: string; VERCEL_PROJECT_PRODUCTION_URL?: string } }
+const onVercel = Boolean(process.env.VERCEL)
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL
+
+export const BASE_PATH = onVercel ? '' : `/${REPO_NAME}`
+export const SITE_URL = onVercel && vercelDomain ? `https://${vercelDomain}` : PAGES_URL
+/** Named on the Privacy page, because the host may keep server logs. */
+export const HOST = onVercel
+  ? { name: 'Vercel', company: 'Vercel' }
+  : { name: 'GitHub Pages', company: 'GitHub' }
 
 /** Set to false to remove the founder from the About page. */
 export const SHOW_FOUNDER = true
@@ -492,8 +507,7 @@ export const story = {
       body: 'CNG Suraksha runs its first pilot at Meerut, with GAIL Gas.',
     },
     {
-      // The year is left out until AssetPlus confirms it. See DECISIONS.md.
-      when: 'Recognition',
+      when: '2024',
       title: 'NITI Aayog and ISGF',
       body: 'Recognised for CNG station work: preventing station dry-outs, and connected (IoT) CNG stations.',
     },

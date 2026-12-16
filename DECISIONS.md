@@ -2,19 +2,17 @@
 
 ## Waiting for AssetPlus to confirm
 
-1. **Award year.** The photo in the source deck and the brief give different years (2024 and
-   2025). The site names the recognition and shows no year.
-2. **Number plates.** Plates of compliant vehicles in the app screens can be read. Plates of
+1. **Number plates.** Plates of compliant vehicles in the app screens can be read. Plates of
    vehicles that did not pass are partly hidden. Please confirm that readable plates are fine.
-3. **Test-centre link.** The address in the brief now opens PESO's home page. The site uses
+2. **Test-centre link.** The address in the brief now opens PESO's home page. The site uses
    PESO's page for approved CNG cylinder testing stations instead.
-4. **PESO presentation.** It supports the 3-year re-test interval. It covers other topics too,
+3. **PESO presentation.** It supports the 3-year re-test interval. It covers other topics too,
    so it is listed only on the Sources page. Other pages cite the Gas Cylinders Rules, 2016.
-5. **Data collection.** The Google Play listing and the app's privacy policy describe it
+4. **Data collection.** The Google Play listing and the app's privacy policy describe it
    differently. The Privacy page follows the fuller one, the policy. Please bring the two in
    line and review the page.
-6. **Contact address.** The site uses `info@assetplusconsulting.com`.
-7. **Automatic publishing.** The site is published from the `gh-pages` branch with
+5. **Contact address.** The site uses `info@assetplusconsulting.com`.
+6. **Automatic publishing.** The site is published from the `gh-pages` branch with
    `npm run deploy`. A workflow that publishes on every push is ready in `docs/deploy.yml`. It
    needs a GitHub login with the `workflow` permission. The README has the steps.
 
@@ -34,6 +32,7 @@ Each public fact was read at its source in December 2026.
   says so.
 - The story follows one real vehicle in the app screens, the truck `HR38AC5765`. Results in the
   queue match the source screens.
+- The NITI Aayog and ISGF recognition is dated 2024, confirmed by the site owner in December 2026. The award photo in the source deck shows the same year.
 - The company is named as in the brief, "AssetPlus Consulting Pvt Ltd". The app's policy uses
   the legal name "ATPUG PLUS CONSULTING OPC PVT LTD".
 - The 2018 milestone says AssetPlus "begins serving gas utilities". It does not call 2018 the
@@ -64,6 +63,9 @@ Each public fact was read at its source in December 2026.
 
 ## Code
 
+- **Two hosts, one code base.** GitHub Pages serves the site from a folder, and Vercel from the
+  top of its address. The build reads Vercel's own settings to choose the right paths, the
+  addresses for search engines, and the host named on the Privacy page.
 - **Real pages instead of `HashRouter`.** Each route is saved as its own HTML file, with a
   `404.html`. GitHub Pages then serves normal addresses with their own titles. Links end in `/`
   to avoid a redirect.
